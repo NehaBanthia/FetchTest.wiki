@@ -3,7 +3,7 @@
 [![](https://mermaid.ink/img/pako:eNqFVcGOozAM_RXEeeYHel7tZS8r7RUpcoOhkSDJJs50q07_fZ1AhgClwwGBn7Hfs1_aey1Ni_WpRvdDQe9gbHSjg0d3b3TFl2qrEPj2-9f07gkIK8J_NL1LhxxoRZvCakROGO2EDeBJDKZXeos4M5RFlBcgSX1gdTaMAFN4RKTRksv2xt0O2GS4JDSHhIYx93hEUdL2B1UcdmXi2YFuv2koMvAzA7bfxc7g4nQLcqm02ATJWJGARX0M7_hnrZ-f7-_mPtWqTtUFfBL3NN5oRTgeiCk6vKJbyloGlNvF-ks3hxKVpYOGZ8PWEtYoTV4gOI1t1Q0G6BAWbC9v9M5wT_0WY8JL0LHuBuuUVv5yYNTRtKq7PYVmNnAF1x58vdazMLXBSR7Lc64Z5PHyANkSQVPFdbIjYz8v5nGKeOqCX3mGYBDeIn9VTDAe3P2-YjSva66425h44ZOvlG_9nbRs03j0zNU6JbHkmnJ3UY3IujskeWH1Hwqv61NhwZGOIudOxbg5ncchCFyPJHqws5XWBf4G0KToJr42sIw9ja8boO95L3t1K1jjNZFYV1-l7MSt0Exkav8odrHZlSiPWHp-gddv9YhuBNXyj3raZ1PTBUds6hM_tthBGKipuSOnQiDz56ZlfSIX8K0ONnp1_ieYgo__susqlg?type=png)](https://mermaid.live/edit#pako:eNqFVcGOozAM_RXEeeYHel7tZS8r7RUpcoOhkSDJJs50q07_fZ1AhgClwwGBn7Hfs1_aey1Ni_WpRvdDQe9gbHSjg0d3b3TFl2qrEPj2-9f07gkIK8J_NL1LhxxoRZvCakROGO2EDeBJDKZXeos4M5RFlBcgSX1gdTaMAFN4RKTRksv2xt0O2GS4JDSHhIYx93hEUdL2B1UcdmXi2YFuv2koMvAzA7bfxc7g4nQLcqm02ATJWJGARX0M7_hnrZ-f7-_mPtWqTtUFfBL3NN5oRTgeiCk6vKJbyloGlNvF-ks3hxKVpYOGZ8PWEtYoTV4gOI1t1Q0G6BAWbC9v9M5wT_0WY8JL0LHuBuuUVv5yYNTRtKq7PYVmNnAF1x58vdazMLXBSR7Lc64Z5PHyANkSQVPFdbIjYz8v5nGKeOqCX3mGYBDeIn9VTDAe3P2-YjSva66425h44ZOvlG_9nbRs03j0zNU6JbHkmnJ3UY3IujskeWH1Hwqv61NhwZGOIudOxbg5ncchCFyPJHqws5XWBf4G0KToJr42sIw9ja8boO95L3t1K1jjNZFYV1-l7MSt0Exkav8odrHZlSiPWHp-gddv9YhuBNXyj3raZ1PTBUds6hM_tthBGKipuSOnQiDz56ZlfSIX8K0ONnp1_ieYgo__susqlg)
 
 # Queries
-### 1.) What are the top 5 brands by receipts scanned for most recent month?
+### What are the top 5 brands by receipts scanned for most recent month?
 ```
 SELECT B.ID, COUNT(RI.ID) AS NUM_SCANS
 FROM RECEIPT AS R
@@ -17,7 +17,7 @@ ORDER BY NUM_SCANS DESC
 LIMIT 5
 ```
 
-### 2.) How does the ranking of the top 5 brands by receipts scanned for the recent month compare to the ranking for the previous month?
+### How does the ranking of the top 5 brands by receipts scanned for the recent month compare to the ranking for the previous month?
 Ranking for recent month
 ```
 SELECT B.ID, COUNT(RI.ID) AS NUM_SCANS
@@ -46,3 +46,18 @@ ORDER BY NUM_SCANS DESC
 LIMIT 5
 ```
 Compare result of both queries
+### When considering average spend from receipts with 'rewardsReceiptStatus’ of ‘Accepted’ or ‘Rejected’, which is greater?
+```
+SELECT REWARDS_RECEIPT_STATUS, AVG(TOTAL_SPENT)
+FROM RECEIPT
+WHERE REWARDS_RECEIPT_STATUS = 'Accepted' OR REWARDS_RECEIPT_STATUS = 'Rejected'
+GROUP BY REWARDS_RECEIPT_STATUS
+```
+
+### When considering total number of items purchased from receipts with 'rewardsReceiptStatus’ of ‘Accepted’ or ‘Rejected’, which is greater?
+```
+SELECT REWARDS_RECEIPT_STATUS, AVG(PURCHASED_ITEM_COUNT)
+FROM RECEIPT
+WHERE REWARDS_RECEIPT_STATUS = 'Accepted' OR REWARDS_RECEIPT_STATUS = 'Rejected'
+GROUP BY REWARDS_RECEIPT_STATUS
+```
