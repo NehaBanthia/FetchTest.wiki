@@ -4,3 +4,9 @@
 
 ## Queries
 ### 1.) What are the top 5 brands by receipts scanned for most recent month?
+`SELECT B.ID, COUNT(RI.ID)
+FROM RECEIPT AS R
+JOIN RECEIPT_ITEM AS RI ON R.ID == RI.RECEIPT_ID
+JOIN ITEM AS I ON RI.ITEM_ID == I.ITEM_ID
+JOIN BRAND AS B ON I.BRAND_ID == B.ID
+GROUP BY B.ID`
