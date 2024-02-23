@@ -89,3 +89,72 @@ GROUP BY B.ID, B.NAME
 ORDER BY TOTAL_TRANSACTIONS DESC
 LIMIT 1
 ```
+
+### To identify data quality issues we can use several queries:
+
+#1. Missing Values:
+SELECT *
+FROM RECEIPTS 
+WHERE _ID IS NULL OR CREATED_DATE IS NULL OR DATE_SCANNED IS NULL OR TOTALSPENT IS NULL;
+
+#2. Inconsistent Formatting:
+SELECT *
+FROM USERS 
+WHERE LEN(STATE) <> 2;
+
+#3. Duplicate Records:
+SELECT _ID, COUNT(*)
+FROM RECEIPTS 
+GROUP BY _ID
+HAVING COUNT(*) > 1;
+
+#4. Data Integrity:
+SELECT *
+FROM RECEIPTS r
+LEFT JOIN USERS u ON r.USERID = u._ID
+WHERE u._ID IS NULL;
+
+### Construct an email or slack message that is understandable to a product or business leader who isn’t familiar with your day to day work. This part of the exercise should show off how you communicate and reason about data with others. Commit your answers to the git repository along with the rest of your exercise.
+
+Subject: Data Quality Review: Action Items and Next Steps
+
+Hi [Name],
+
+I hope this message finds you well. I wanted to provide an update on our recent data quality review and discuss some action items moving forward.
+
+Questions About the Data:
+
+Are you familiar with the data schemas provided, and do you have any questions or concerns about the data structure?
+Do you have specific expectations or requirements regarding data quality and accuracy for our analysis?
+
+Discovery of Data Quality Issues:
+We identified potential data quality issues through a series of checks and validations, including:
+1.Reviewing data sources and schemas for completeness and accuracy.
+2.Conducting data profiling and analysis to detect anomalies and inconsistencies.
+3.Cross-referencing data with external sources and stakeholders to ensure accuracy.
+
+Resolving Data Quality Issues:
+To address these data quality issues effectively, we need:
+1.Clear guidelines and criteria for data validation and quality assurance.
+2.Collaboration with data engineers and domain experts to implement data cleaning and preprocessing procedures.
+3.Access to additional resources or tools for data validation and quality monitoring.
+
+Optimizing Data Assets:
+To optimize our data assets and improve overall data quality, we require:
+1.Insights into specific use cases or analysis requirements to prioritize optimization efforts.
+2.Feedback and input from end users or stakeholders to understand their data needs and preferences.
+3.Resources and support for ongoing data governance and quality improvement initiatives.
+
+Performance and Scaling Concerns:
+In production, we anticipate potential challenges related to data volume, processing speed, and resource utilization. To address these concerns, we plan to:
+1.Implement optimization techniques such as indexing and query tuning to improve query performance.
+2.Monitor system performance and scalability metrics closely and iterate on optimizations as needed.
+3.Invest in scalable infrastructure and data management solutions to support future growth and demand.
+
+I'm happy to discuss these points in more detail or answer any questions you may have. Please let me know a convenient time to connect.
+
+Best regards,
+Neha
+
+
+
